@@ -1,0 +1,4 @@
+@echo off
+setlocal
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $dir=Join-Path $env:LOCALAPPDATA 'Programs\Cuecard'; $exe=Join-Path $dir 'Cuecard.exe'; if(Test-Path -LiteralPath $exe){$info=[Diagnostics.FileVersionInfo]::GetVersionInfo($exe); if($info.CompanyName -ne 'Rocieval' -or $info.ProductName -ne 'Cuecard'){throw 'Unexpected application'}; Start-Process -FilePath $exe -ArgumentList '--quit' -Wait; $running=@(Get-Process Cuecard -ErrorAction SilentlyContinue | Where-Object {$_.Path -eq $exe}); foreach($p in $running){if(-not $p.WaitForExit(12000)){throw 'Quit Cuecard before uninstalling'}}; Remove-Item -LiteralPath $dir -Recurse -Force}; $link=Join-Path ([Environment]::GetFolderPath('Programs')) 'Cuecard.lnk'; if(Test-Path -LiteralPath $link){Remove-Item -LiteralPath $link}; Write-Host 'Cuecard removed. Your script library is kept in LocalAppData\Rocieval\Cuecard.'"
+if errorlevel 1 pause
