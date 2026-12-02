@@ -1,0 +1,12 @@
+Cuecard 1.2.1 for Windows
+
+1. Right-click the ZIP and choose Extract All.
+2. Open the extracted folder.
+3. Double-click install-cuecard.cmd.
+4. Cuecard opens its floating reader immediately. Its tray icon shows or hides it.
+
+Portable use: open Cuecard.exe from this folder.
+Keep Cuecard.exe.config beside Cuecard.exe.
+
+This update fixes a startup crash in ScriptPanel.OnLayout.
+Existing scripts remain in %LOCALAPPDATA%\Rocieval\Cuecard.
